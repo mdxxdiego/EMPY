@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 <?php 
 require 'constants/settings.php'; 
@@ -17,7 +17,7 @@ $token = $_GET['token'];
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<title>TRABYRAC - Resetear Contraseña</title>
+	<title>TRABYRAC - Resetear ContraseÃ±a</title>
 	
 	<meta name="description" content="Online Job Management / Job Portal" />
 	<meta name="keywords" content="job, work, resume, applicants, application, employee, employer, hire, hiring, human resource management, hr, online job management, company, worker, career, recruiting, recruitment" />
@@ -195,7 +195,7 @@ $token = $_GET['token'];
 								require 'constants/db_config.php';
 								
 								try {
-                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -223,7 +223,7 @@ $token = $_GET['token'];
 							    <div class="col-sm-12 col-md-12">
 
                                 <div class="form-group"> 
-                                <label>Nueva Contraseña</label>
+                                <label>Nueva ContraseÃ±a</label>
                                 <input class="form-control" placeholder="Min 8 and Max 20 characters" name="password" required type="password"> 
                                 </div>
 												
@@ -232,7 +232,7 @@ $token = $_GET['token'];
                                 <div class="col-sm-12 col-md-12">
 												
                                 <div class="form-group"> 
-                                <label>Confirm Nueva Contraseña</label>
+                                <label>Confirm Nueva ContraseÃ±a</label>
                                 <input class="form-control" placeholder="Min 8 and Max 20 characters" name="confirmpassword" required type="password"> 
                                 </div>
 												
@@ -301,7 +301,7 @@ print '
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca TRABYRAC</h5>
-											<p>TRABYRAC es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>TRABYRAC es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -329,9 +329,9 @@ print '
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>
@@ -394,32 +394,32 @@ print '
 function val(){
 if(frm.password.value == "")
 {
-	alert("Ingrese su Contraseña.");
+	alert("Ingrese su ContraseÃ±a.");
 	frm.password.focus(); 
 	return false;
 }
 if((frm.password.value).length < 8)
 {
-	alert("La contraseña debe tener como minimo 08 caracteres");
+	alert("La contraseÃ±a debe tener como minimo 08 caracteres");
 	frm.password.focus();
 	return false;
 }
 
 if((frm.password.value).length > 20)
 {
-	alert("La contraseña debe tener como maximo 20 caracteres");
+	alert("La contraseÃ±a debe tener como maximo 20 caracteres");
 	frm.password.focus();
 	return false;
 }
 
 if(frm.confirmpassword.value == "")
 {
-	alert("Ingrese otra vez su contraseña");
+	alert("Ingrese otra vez su contraseÃ±a");
 	return false;
 }
 if(frm.confirmpassword.value != frm.password.value)
 {
-	alert("Las contraseñas no son iguales");
+	alert("Las contraseÃ±as no son iguales");
 	return false;
 }
 

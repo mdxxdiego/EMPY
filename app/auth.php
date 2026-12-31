@@ -1,12 +1,15 @@
 <?php
+// Defino la cabecera UTF-8 para procesar correctamente caracteres especiales en el inicio de sesión
+header('Content-Type: text/html; charset=utf-8');
 date_default_timezone_set('Africa/Dar_es_salaam');
 $last_login = date('d-m-Y h:m A [T P]');
 require '../constants/db_config.php';
-$myemail = $_POST['email'];
+$myemail = trim($_POST['email']);
 $mypass = md5($_POST['password']);
 
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    // Uso charset=utf8mb4 en el DSN para leer y comparar correctamente caracteres especiales
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -77,7 +80,8 @@ $mypass = md5($_POST['password']);
 	
 
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    // Uso charset=utf8mb4 en la actualización del último acceso
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	

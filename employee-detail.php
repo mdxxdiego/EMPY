@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 <?php 
 require 'constants/settings.php'; 
@@ -8,7 +8,7 @@ if (isset($_GET['empid'])) {
 $empid = $_GET['empid'];
 
 try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -165,7 +165,7 @@ header("location:./");
 						<?php
 						if ($user_online == true) {
 						print '
-						    <li><a href="logout.php">Cerrar Sesión</a></li>
+						    <li><a href="logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="'.$myrole.'">Perfil</a></li>';
 						}else{
 						print '
@@ -268,7 +268,7 @@ header("location:./");
 												<?php echo "$myage"; ?>-year-old
 											</li>
 											<li>
-												<h4 class="heading">Educación:</h4>
+												<h4 class="heading">EducaciÃ³n:</h4>
 												<?php echo "$myedu"; ?> in <?php echo "$mytitle"; ?>
 											</li>
 											<li>
@@ -281,7 +281,7 @@ header("location:./");
 						
 									<div class="employee-detail-company-overview mt-40 clearfix">
 									
-										<h3>Mi presentación</h3>
+										<h3>Mi presentaciÃ³n</h3>
 										
 										<p><?php echo "$about"; ?></p>
 										
@@ -289,13 +289,13 @@ header("location:./");
 										
 											<div class="col-sm-12">
 											
-												<h3>Educación</h3>
+												<h3>EducaciÃ³n</h3>
 												
 												<ul class="employee-detail-list">
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_academic_qualification WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -339,7 +339,7 @@ header("location:./");
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_experience WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -356,7 +356,7 @@ header("location:./");
 												<li>
 												<h5><?php echo $row['title']; ?> </h5>
 												<p class="text-muted font-italic"><?php echo $row['start_date']; ?> to <?php echo $row['end_date']; ?><span class="font600 text-primary"> <?php echo $row['institution']; ?></span></p>
-												<p>Supervisor : <span class="font600 text-primary"> <?php echo $row['supervisor']; ?></span> , Teléfono: <span class="font600 text-primary"> <?php echo $row['supervisor_phone']; ?></span> <br><?php echo $row['duties']; ?></p>
+												<p>Supervisor : <span class="font600 text-primary"> <?php echo $row['supervisor']; ?></span> , TelÃ©fono: <span class="font600 text-primary"> <?php echo $row['supervisor_phone']; ?></span> <br><?php echo $row['duties']; ?></p>
 												</li>
 												<?php
 	                                            }
@@ -380,7 +380,7 @@ header("location:./");
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_training WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -428,7 +428,7 @@ header("location:./");
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_professional_qualification WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -462,12 +462,12 @@ header("location:./");
 												</ul>
 												
 												
-											<h3>Otra Documentación</h3>
+											<h3>Otra DocumentaciÃ³n</h3>
 												<ul class="employee-detail-list">
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_other_attachments WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -506,7 +506,7 @@ header("location:./");
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_language WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -544,7 +544,7 @@ header("location:./");
 												<?php
 												require 'constants/db_config.php';
 												try {
-                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                                 $stmt = $conn->prepare("SELECT * FROM tbl_referees WHERE member_no = :empid ORDER BY id");
 	                                            $stmt->bindParam(':empid', $empid);
@@ -568,8 +568,8 @@ header("location:./");
 												
 												<h5><?php echo $row['ref_name']; ?></h5>
 												<p><?php echo $row['ref_title']; ?> <span class="font600 text-primary"><?php echo $row['institution']; ?></span></p>
-												<p>Correo Electrónico : <a href="mailto:<?php echo $row['ref_mail']; ?>"><?php echo $row['ref_mail']; ?></a></p>
-												<p>Teléfono: <a href="tel:<?php echo $row['ref_phone']; ?>"><?php echo $row['ref_phone']; ?></a></p>
+												<p>Correo ElectrÃ³nico : <a href="mailto:<?php echo $row['ref_mail']; ?>"><?php echo $row['ref_mail']; ?></a></p>
+												<p>TelÃ©fono: <a href="tel:<?php echo $row['ref_phone']; ?>"><?php echo $row['ref_phone']; ?></a></p>
 											
 											</li>
 												<?php
@@ -619,7 +619,7 @@ header("location:./");
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca TRABYRAC</h5>
-											<p>TRABYRAC es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>TRABYRAC es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -647,9 +647,9 @@ header("location:./");
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>

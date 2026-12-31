@@ -1,11 +1,14 @@
 <?php
-$opt = $_GET['opt'];
+// Defino la cabecera UTF-8 para la respuesta del restablecimiento de contraseña
+header('Content-Type: text/html; charset=utf-8');
+$opt = trim($_GET['opt']);
 require '../constants/settings.php';
 require '../constants/db_config.php';
 require '../constants/uniques.php';
 
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    // Uso charset=utf8mb4 en el DSN de PDO
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $conn->prepare("SELECT * FROM tbl_users WHERE email = :email");
 	$stmt->bindParam(':email', $opt);
@@ -16,7 +19,7 @@ require '../constants/uniques.php';
 	if ($rec == "0") {
 	    print '
 	 <div class="alert alert-warning">
-     No account is associated with email <strong>'.$opt.'</strong>
+     No account is associated with email <strong>'.htmlspecialchars($opt, ENT_QUOTES, 'UTF-8').'</strong>
 	 </div>
      ';
 		
@@ -45,6 +48,8 @@ require '../constants/uniques.php';
     require '../mail/PHPMailerAutoload.php';
 
     $mail = new PHPMailer;
+    // Configuro UTF-8 en PHPMailer para enviar correctamente nombres con tildes o eñes
+    $mail->CharSet = 'UTF-8';
                           
 
     $mail->isSMTP();                                      
@@ -73,7 +78,7 @@ require '../constants/uniques.php';
     } else {
     print '
 	 <div class="alert alert-info">
-     A link to reset your password was sent to '.$mymail.'.
+     A link to reset your password was sent to '.htmlspecialchars($mymail, ENT_QUOTES, 'UTF-8').'.
 	 </div>
      ';
     }

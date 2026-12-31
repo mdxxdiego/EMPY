@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 
 <?php 
@@ -19,7 +19,7 @@ require '../constants/db_config.php';
 $jobid = $_GET['jobid'];
 
 try {
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -146,7 +146,7 @@ foreach($result as $row)
 
 					<div class="nav-mini-wrapper">
 						<ul class="nav-mini sign-in">
-							<li><a href="../logout.php">Cerrar Sesión</a></li>
+							<li><a href="../logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="./">Perfil</a></li>
 						</ul>
 					</div>
@@ -251,7 +251,7 @@ foreach($result as $row)
 												<div class="col-sm-8 col-md-8">
 												
 													<div class="form-group">
-														<label>Título de la vacante</label>
+														<label>TÃ­tulo de la vacante</label>
 														<input name="title" value="<?php echo "$jobtitle"; ?>" required type="text" class="form-control" placeholder="Enter job title">
 													</div>
 													
@@ -277,7 +277,7 @@ foreach($result as $row)
 						                                   <?php
 														   require '../constants/db_config.php';
 														   try {
-                                                           $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                           $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                            $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -314,7 +314,7 @@ foreach($result as $row)
 						                                   <?php
 														   require '../constants/db_config.php';
 														   try {
-                                                           $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                           $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                            $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -373,10 +373,10 @@ foreach($result as $row)
 														<select name="experience" required class="selectpicker show-tick form-control" data-live-search="false" data-selected-text-format="count > 3" data-done-button="true" data-done-button-text="OK" data-none-selected-text="All">
 															<option value="" selected >Seleccionar</option>
 															<option <?php if ($experience == "Expert") { print ' selected '; } ?> value="Expert">Experto</option>
-															<option <?php if ($experience == "2 Years") { print ' selected '; } ?> value="2 Years">2 Años</option>
-															<option <?php if ($experience == "3 Years") { print ' selected '; } ?> value="3 Years">3 Años</option>
-															<option <?php if ($experience == "4 Years") { print ' selected '; } ?> value="4 Years">4 Años</option>
-															<option <?php if ($experience == "5 Years") { print ' selected '; } ?> value="5 Years">5 Años</option>
+															<option <?php if ($experience == "2 Years") { print ' selected '; } ?> value="2 Years">2 AÃ±os</option>
+															<option <?php if ($experience == "3 Years") { print ' selected '; } ?> value="3 Years">3 AÃ±os</option>
+															<option <?php if ($experience == "4 Years") { print ' selected '; } ?> value="4 Years">4 AÃ±os</option>
+															<option <?php if ($experience == "5 Years") { print ' selected '; } ?> value="5 Years">5 AÃ±os</option>
 														</select>
 													</div>
 													
@@ -388,7 +388,7 @@ foreach($result as $row)
 												<div class="col-sm-12 col-md-12">
 												
 													<div class="form-group bootstrap3-wysihtml5-wrapper">
-														<label>Descripción del empleo</label>
+														<label>DescripciÃ³n del empleo</label>
 														<textarea class="form-control bootstrap3-wysihtml5" name="description" required placeholder="Enter description ..." style="height: 200px;"><?php echo "$jobdescription"; ?></textarea>
 													</div>
 													
@@ -473,7 +473,7 @@ foreach($result as $row)
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca TRABYRAC</h5>
-											<p>TRABYRAC es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>TRABYRAC es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -501,9 +501,9 @@ foreach($result as $row)
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>

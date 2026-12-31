@@ -1,4 +1,6 @@
 <?php
+// Defino la cabecera UTF-8 para la respuesta de postulación
+header('Content-Type: text/html; charset=utf-8');
 require '../constants/settings.php';
 date_default_timezone_set($default_timezone);
 $apply_date = date('m/d/Y');
@@ -13,11 +15,13 @@ if ($myrole == "employee"){
 include '../constants/db_config.php';
 
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    // Uso charset=utf8mb4 y consulta preparada también para member_no
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
-    $stmt = $conn->prepare("SELECT * FROM tbl_job_applications WHERE member_no = '$myid' AND job_id = :jobid");
+    $stmt = $conn->prepare("SELECT * FROM tbl_job_applications WHERE member_no = :memberno AND job_id = :jobid");
+	$stmt->bindParam(':memberno', $myid);
 	$stmt->bindParam(':jobid', $opt);
     $stmt->execute();
     $result = $stmt->fetchAll();
@@ -26,7 +30,7 @@ include '../constants/db_config.php';
 	if ($rec == 0) {
 	
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	

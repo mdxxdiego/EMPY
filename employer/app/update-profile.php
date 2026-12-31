@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require '../../constants/db_config.php';
 require '../constants/check-login.php';
 
@@ -18,7 +18,7 @@ $expertise = $_POST['expertise'];
 $myemail = $_POST['email'];
 
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	

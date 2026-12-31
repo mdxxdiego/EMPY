@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 date_default_timezone_set('Africa/Dar_es_salaam');
 require '../../constants/db_config.php';
 require '../constants/check-login.php';
@@ -17,7 +17,7 @@ $res = ucfirst($_POST['responsiblities']);
 $deadline = $_POST['deadline'];
 
 try {
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
