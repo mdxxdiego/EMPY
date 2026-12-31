@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 <?php 
 include 'constants/settings.php'; 
@@ -85,7 +85,7 @@ include 'constants/check-login.php';
 						<?php
 						if ($user_online == true) {
 						print '
-						    <li><a href="logout.php">Cerrar Sesión</a></li>
+						    <li><a href="logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="'.$myrole.'">Perfil</a></li>';
 						}else{
 						print '
@@ -101,7 +101,7 @@ include 'constants/check-login.php';
 			<div id="registerModal" class="modal fade login-box-wrapper" tabindex="-1" style="display: none;" data-backdrop="static" data-keyboard="false" data-replace="true">
 				<div class="modal-header">
 					<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-					<h4 class="modal-title text-center">Regístrate</h4>
+					<h4 class="modal-title text-center">RegÃ­strate</h4>
 				</div>
 				<div class="modal-body">
 					<div class="row gap-20">
@@ -122,7 +122,7 @@ include 'constants/check-login.php';
 			<div class="hero" style="background-image:url('images/hero-header/0.jpg');">
 				<div class="container">
 					<h1>Bolsa de empleo YAVIRAC</h1>
-					<p>Comprometidos con la inserción de los estudiantes y graduados al mercado laboral.</p>
+					<p>Comprometidos con la inserciÃ³n de los estudiantes y graduados al mercado laboral.</p>
 					<div class="main-search-form-wrapper">
 						<form action="job-list.php" method="GET" autocomplete="off">
 							<div class="form-holder">
@@ -133,7 +133,7 @@ include 'constants/check-login.php';
 										 <?php
 										 require 'constants/db_config.php';
 										 try {
-                                            $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                            $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                             $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                             $stmt = $conn->prepare("SELECT category FROM tbl_categories ORDER BY category");
                                             $stmt->execute();
@@ -150,17 +150,17 @@ include 'constants/check-login.php';
                                             {
                                             }
 										?>
-														  
+														Â Â 
 										</select>
 									</div>
 									
 									<div class="col-xss-6 col-xs-6 col-sm-6">
-										<select class="form-control"  name="country" required>
+										<select class="form-control"Â  name="country" required>
 										<option value="">-Selecciona pais-</option>
 										 <?php
 										 require 'constants/db_config.php';
 										 try {
-                                            $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                            $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                             $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                             $stmt = $conn->prepare("SELECT country_name FROM tbl_countries ORDER BY country_name");
                                             $stmt->execute();
@@ -184,7 +184,7 @@ include 'constants/check-login.php';
 								</div>
 							</div>
 							<div class="btn-holder">
-								<button name="search" value="✓" type="submit" class="btn"><i class="ion-android-search"></i></button>
+								<button name="search" value="âœ“" type="submit" class="btn"><i class="ion-android-search"></i></button>
 							</div>
 						</form>
 					</div>
@@ -244,7 +244,7 @@ include 'constants/check-login.php';
 					<?php
 					require 'constants/db_config.php';
 					try {
-                        $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                        $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                         $stmt = $conn->prepare("SELECT member_no, first_name, avatar FROM tbl_users WHERE role = 'employer' ORDER BY rand() LIMIT 8");
                         $stmt->execute();
@@ -294,7 +294,7 @@ include 'constants/check-login.php';
 							<?php
 							require 'constants/db_config.php';
 							try {
-                                $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                 $stmt = $conn->prepare("SELECT enc_id, job_id, city, country, type, title, closing_date, company FROM tbl_jobs ORDER BY enc_id DESC LIMIT 8");
                                 $stmt->execute();
@@ -397,8 +397,8 @@ include 'constants/check-login.php';
 									<div class="col-sm-6 col-md-4">
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca EMPY</h5>
-											<p>EMPY es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
-										    <p>Términos y Condiciones de uso</p>
+											<p>EMPY es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
+										    <p>TÃ©rminos y Condiciones de uso</p>
 										</div>
 									</div>
 									<div class="col-sm-6 col-md-5 mt-30-xs">
@@ -409,16 +409,16 @@ include 'constants/check-login.php';
 											<li><a href="https://ignug.yavirac.edu.ec/">IGNUG</a></li>
 											<li><a href="https://yec.yavirac.edu.ec/">YEC</a></li>
 											<li><a href="http://siga.institutos.gob.ec:8080/siga-web/indice.jsf">SIGA</a></li>
-											<li><a href="https://yec.yavirac.edu.ec/">INSERCIÓN LABORAL</a></li>
+											<li><a href="https://yec.yavirac.edu.ec/">INSERCIÃ“N LABORAL</a></li>
 										</ul>
 									</div>
 								</div>
 							</div>
 							<div class="col-sm-12 col-md-3 mt-30-sm">
 								<h5 class="footer-title">Contacto</h5>
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 							</div>
 						</div>
 					</div>

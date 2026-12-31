@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 <?php 
 require '../constants/settings.php'; 
@@ -32,7 +32,7 @@ require'../constants/db_config.php';
 $job_id = $_GET['jobid'];
 
 try {
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -160,7 +160,7 @@ $job_title = $row['title'];
 
 					<div class="nav-mini-wrapper">
 						<ul class="nav-mini sign-in">
-							<li><a href="../logout.php">Cerrar Sesión</a></li>
+							<li><a href="../logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="./">Perfil</a></li>
 						</ul>
 					</div>
@@ -276,7 +276,7 @@ $job_title = $row['title'];
 												<h4><?php echo $rowb['first_name'] ?> <?php echo $rowb['last_name'] ?></h4>
 												<p class="location"><i class="fa fa-map-marker"></i> <?php echo $rowb['country'] ?></p>
 												
-												<h6 class="text-primary">Educación : <?php echo $rowb['education'] ?></h6>
+												<h6 class="text-primary">EducaciÃ³n : <?php echo $rowb['education'] ?></h6>
 												
                                                 <h6 class="text-primary"><?php echo $rowb['title'] ?></h6>
 												<?php echo "$post_month"; ?> <?php echo "$post_date"; ?>, <?php echo "$post_year"; ?>
@@ -368,7 +368,7 @@ $job_title = $row['title'];
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca TRABYRAC</h5>
-											<p>TRABYRAC es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>TRABYRAC es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -396,9 +396,9 @@ $job_title = $row['title'];
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>

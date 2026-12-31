@@ -113,7 +113,7 @@ header("location:../");
 
 					<div class="nav-mini-wrapper">
 						<ul class="nav-mini sign-in">
-							<li><a href="../logout.php">Cerrar Sesión</a></li>
+							<li><a href="../logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="./">Perfil</a></li>
 						</ul>
 					</div>
@@ -191,7 +191,7 @@ header("location:../");
 											<a href="./"><i class="fa fa-user"></i> Perfil</a>
 										</li>
 										<li class="">
-										<a href="change-password.php"><i class="fa fa-key"></i> Cambiar Contraseña</a>
+										<a href="change-password.php"><i class="fa fa-key"></i> Cambiar ContraseÃ±a</a>
 										</li>
 										<li>
 											<a href="qualifications.php"><i class="fa fa-trophy"></i> Certificaciones</a>
@@ -214,7 +214,7 @@ header("location:../");
 										</li>
 										
 										<li>
-											<a href="../logout.php"><i class="fa fa-sign-out"></i> Cerrar Sesión</a>
+											<a href="../logout.php"><i class="fa fa-sign-out"></i> Cerrar SesiÃ³n</a>
 										</li>
 									</ul>
 									
@@ -233,7 +233,7 @@ header("location:../");
 										
 									</div>
 									
-									<form class="post-form-wrapper" action="app/update-profile.php" method="POST" autocomplete="off">
+									<form class="post-form-wrapper" action="app/update-profile.php" method="POST" accept-charset="UTF-8" autocomplete="off">
 								
 											<div class="row gap-20">
 											<?php require 'constants/check_reply.php'; ?>
@@ -325,7 +325,7 @@ header("location:../");
 												
 													<div class="form-group">
 														<label>Email</label>
-														<input type="email" name="email" required class="form-control" value="<?php echo "$myemail"; ?>" placeholder="Ingresa tu Correo Electrónico">
+														<input type="email" name="email" required class="form-control" value="<?php echo "$myemail"; ?>" placeholder="Ingresa tu Correo ElectrÃ³nico">
 													</div>
 													
 												</div>
@@ -335,7 +335,7 @@ header("location:../");
 												<div class="form-group">
 												
 													<div class="col-sm-12">
-														<label>Nivel de Educación</label>
+														<label>Nivel de EducaciÃ³n</label>
 													</div>
 													
 													<div class="col-sm-6 col-md-4">
@@ -386,7 +386,7 @@ header("location:../");
 												<div class="col-sm-6 col-md-4">
 												
 													<div class="form-group">
-														<label>Código Postal</label>
+														<label>CÃ³digo Postal</label>
 														<input name="zip" required type="text" class="form-control" value="<?php echo "$myzip"; ?>">
 													</div>
 													
@@ -399,13 +399,13 @@ header("location:../");
 												<div class="col-sm-6 col-md-4">
 												
 													<div class="form-group">
-														<label>País</label>
+														<label>PaÃ­s</label>
 														<select name="country" required class="selectpicker show-tick form-control" data-live-search="true">
 															<option disabled value="">Seleccionar</option>
 						                                   <?php
 														   require '../constants/db_config.php';
 														   try {
-                                                           $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                                           $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                                            $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -449,7 +449,7 @@ header("location:../");
 												
 													<div class="form-group bootstrap3-wysihtml5-wrapper">
 														<label>Sobre mi</label>
-														<textarea name="about" class="bootstrap3-wysihtml5 form-control" placeholder="Ingresa tu descripción..." style="height: 200px;"><?php echo "$mydesc"; ?></textarea>
+														<textarea name="about" class="bootstrap3-wysihtml5 form-control" placeholder="Ingresa tu descripciÃ³n..." style="height: 200px;"><?php echo "$mydesc"; ?></textarea>
 													</div>
 													
 												</div>
@@ -519,7 +519,7 @@ header("location:../");
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca EMPY</h5>
-											<p>EMPY es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>EMPY es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -547,9 +547,9 @@ header("location:../");
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>

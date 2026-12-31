@@ -1,4 +1,6 @@
 <?php
+// Defino la cabecera UTF-8 y uso charset=utf8mb4 para el cambio de contraseña
+header('Content-Type: text/html; charset=utf-8');
 session_start();
 $usermail = $_SESSION['resetmail'];
 $new_password = md5($_POST['password']);
@@ -6,7 +8,7 @@ $new_password = md5($_POST['password']);
 require '../constants/db_config.php';
 
     try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	

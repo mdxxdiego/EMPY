@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 <?php 
 require '../constants/settings.php'; 
@@ -33,7 +33,7 @@ $page = 1;
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<title>TRABYRAC - Otra Documentación</title>
+	<title>TRABYRAC - Otra DocumentaciÃ³n</title>
 	<meta name="description" content="Online Job Management / Job Portal" />
 	<meta name="keywords" content="job, work, resume, applicants, application, employee, employer, hire, hiring, human resource management, hr, online job management, company, worker, career, recruiting, recruitment" />
 	<meta name="author" content="BwireSoft">
@@ -131,7 +131,7 @@ $page = 1;
 
 					<div class="nav-mini-wrapper">
 						<ul class="nav-mini sign-in">
-							<li><a href="../logout.php">Cerrar Sesión</a></li>
+							<li><a href="../logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="./">Perfil</a></li>
 						</ul>
 					</div>
@@ -153,7 +153,7 @@ $page = 1;
 				
 					<ol class="breadcrumb-list booking-step">
 						<li><a href="../">Bwire Jobs</a></li>
-						<li><span>Otra Documentación</span></li>
+						<li><span>Otra DocumentaciÃ³n</span></li>
 					</ol>
 					
 				</div>
@@ -203,7 +203,7 @@ $page = 1;
 											<a href="./"><i class="fa fa-user"></i> Perfil</a>
 										</li>
 										<li class="">
-										<a href="change-password.php"><i class="fa fa-key"></i> Cambiar Contraseña</a>
+										<a href="change-password.php"><i class="fa fa-key"></i> Cambiar ContraseÃ±a</a>
 										</li>
 										<li  >
 											<a href="qualifications.php"><i class="fa fa-trophy"></i> Certificaciones</a>
@@ -228,7 +228,7 @@ $page = 1;
 										</li>
 										
 										<li>
-											<a href="../logout.php"><i class="fa fa-sign-out"></i> Cerrar Sesión</a>
+											<a href="../logout.php"><i class="fa fa-sign-out"></i> Cerrar SesiÃ³n</a>
 										</li>
 									</ul>
 									
@@ -242,7 +242,7 @@ $page = 1;
 
 									<div class="admin-section-title">
 									
-										<h2>Otra Documentación</h2>
+										<h2>Otra DocumentaciÃ³n</h2>
 					
 										
 									</div>
@@ -252,7 +252,7 @@ $page = 1;
 									<?php
 									require '../constants/db_config.php';
 									try {
-                                    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                     $stmt = $conn->prepare("SELECT * FROM tbl_other_attachments WHERE member_no = '$myid' ORDER BY id LIMIT $page1,5");
                                     $stmt->execute();
@@ -319,8 +319,8 @@ $page = 1;
 						            <div class="col-sm-12 col-md-12">
 				
 							        <div class="form-group"> 
-								    <label>Tipo de Documentación</label>
-								    <input class="form-control" value="<?php echo "$att_title"; ?>" placeholder="Ej: Licencia de conducir, Certificación, Calificación de discapacidad" type="text" name="title" required> 
+								    <label>Tipo de DocumentaciÃ³n</label>
+								    <input class="form-control" value="<?php echo "$att_title"; ?>" placeholder="Ej: Licencia de conducir, CertificaciÃ³n, CalificaciÃ³n de discapacidad" type="text" name="title" required> 
 							        </div>
 						
 						             </div>
@@ -375,7 +375,7 @@ $page = 1;
 								$total_records = 0;
 								require '../constants/db_config.php';
 									try {
-                                    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                                    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                                     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                                     $stmt = $conn->prepare("SELECT * FROM tbl_other_attachments WHERE member_no = '$myid' ORDER BY id");
                                     $stmt->execute();
@@ -441,8 +441,8 @@ $page = 1;
 						            <div class="col-sm-12 col-md-12">
 				
 							        <div class="form-group"> 
-								    <label>Tipo de Documentación</label>
-								    <input class="form-control" placeholder="Ej: Licencia de coducir, Certificación, Calificación de Discapacidad" type="text" name="title" required> 
+								    <label>Tipo de DocumentaciÃ³n</label>
+								    <input class="form-control" placeholder="Ej: Licencia de coducir, CertificaciÃ³n, CalificaciÃ³n de Discapacidad" type="text" name="title" required> 
 							        </div>
 						
 						             </div>
@@ -500,7 +500,7 @@ $page = 1;
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca TRABYRAC</h5>
-											<p>TRABYRAC es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>TRABYRAC es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -528,9 +528,9 @@ $page = 1;
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>

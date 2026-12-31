@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es_ES">
 <?php 
 require 'constants/settings.php'; 
@@ -10,7 +10,7 @@ if (isset($_GET['jobid'])) {
 $jobid = $_GET['jobid'];
 
 try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -67,7 +67,7 @@ header("location:./");
 
 
 try {
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -149,7 +149,7 @@ $jobexpired = false;
    {
 	   
 	var txt;
-    var r = confirm("¿Estas seguro que deseas aplicar a esta vacante?");
+    var r = confirm("Â¿Estas seguro que deseas aplicar a esta vacante?");
     if (r == true) {
 		document.getElementById("data").innerHTML = "Espere un momento...";
          var xmlhttp;
@@ -235,7 +235,7 @@ $jobexpired = false;
 						<?php
 						if ($user_online == true) {
 						print '
-						    <li><a href="logout.php">Cerrar Sesión</a></li>
+						    <li><a href="logout.php">Cerrar SesiÃ³n</a></li>
 							<li><a href="'.$myrole.'">Perfil</a></li>';
 						}else{
 						print '
@@ -320,7 +320,7 @@ $jobexpired = false;
 									
 									<ul class="meta-list clearfix">
 										<li>
-											<h4 class="heading">Ubicación:</h4>
+											<h4 class="heading">UbicaciÃ³n:</h4>
 											<?php echo "$jobcity"; ?> , <?php echo "$jobcountry"; ?>
 										</li>
 										<li>
@@ -332,7 +332,7 @@ $jobexpired = false;
 											<?php echo "$experience"; ?> 
 										</li>
 										<li>
-											<h4 class="heading">Fecha de publicación: </h4>
+											<h4 class="heading">Fecha de publicaciÃ³n: </h4>
 											<?php echo "$opendate"; ?>
 										</li>
 									</ul>
@@ -341,7 +341,7 @@ $jobexpired = false;
 					
 								<div class="job-detail-company-overview clearfix">
 								
-									<h3>Descripción general de la empresa</h3>
+									<h3>DescripciÃ³n general de la empresa</h3>
 									<div class="image">
 										<?php 
 										if ($complogo == null) {
@@ -358,7 +358,7 @@ $jobexpired = false;
 								
 								<div class="job-detail-content mt-30 clearfix">
 								
-									<h3>Descripción del puesto</h3>
+									<h3>DescripciÃ³n del puesto</h3>
 
 									<p><?php echo "$jobdescription"; ?></p>
 
@@ -381,7 +381,7 @@ $jobexpired = false;
 								if ($myrole == "employee") {
                                 print '<button';?> onclick="update(this.value)" <?php print ' value="'.$jobid.'" class="btn btn-primary btn-hidden btn-lg collapsed"><i class="flaticon-line-icon-set-pencil"></i> Aplicar a esta vacante</button>';
 								}else{
-								print '<button class="btn btn-primary disabled btn-hidden btn-lg collapsed"><i class="flaticon-line-icon-set-padlock"></i> Inicie sesión como empleado para aplicar</button>';
+								print '<button class="btn btn-primary disabled btn-hidden btn-lg collapsed"><i class="flaticon-line-icon-set-padlock"></i> Inicie sesiÃ³n como empleado para aplicar</button>';
 								}	
 								}
 
@@ -410,7 +410,7 @@ $jobexpired = false;
 							<?php
 							require 'constants/db_config.php';
 							try {
-                            $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+                            $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
                             $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
                             $stmt = $conn->prepare("SELECT * FROM tbl_jobs WHERE company = '$compid' AND job_id != :jobid ORDER BY rand() LIMIT 5");
 							$stmt->bindParam(':jobid', $jobid);
@@ -526,7 +526,7 @@ $jobexpired = false;
 									
 										<div class="footer-about-us">
 											<h5 class="footer-title">Acerca TRABYRAC</h5>
-											<p>TRABYRAC es un portal dedicado a la insersión laboral de nuestros estudiantes.</p>
+											<p>TRABYRAC es un portal dedicado a la insersiÃ³n laboral de nuestros estudiantes.</p>
 										
 										</div>
 
@@ -554,9 +554,9 @@ $jobexpired = false;
 							
 								<h5 class="footer-title">Contacto</h5>
 								
-								<p>García Moreno S4-35 y Ambato</p>
+								<p>GarcÃ­a Moreno S4-35 y Ambato</p>
 								<p><a href="mailto:info@yavirac.edu.ec">info@yavirac.edu.ec</a></p>
-								<p>Horario de atención: lunes a viernes, de 08H00 a 17H00</a></p>
+								<p>Horario de atenciÃ³n: lunes a viernes, de 08H00 a 17H00</a></p>
 								
 
 							</div>

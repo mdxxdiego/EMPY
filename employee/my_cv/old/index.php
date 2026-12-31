@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require('html_table.php');
 require '../.././constants/db_config.php';
 require '../constants/check-login.php';
@@ -12,7 +12,7 @@ header("location:../");
 header("location:../");	
 }
 
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $stmt = $conn->prepare("SELECT * FROM tbl_users WHERE member_no = '$myid'");

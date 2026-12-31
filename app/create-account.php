@@ -1,4 +1,6 @@
 <?php
+// Defino la cabecera UTF-8 para procesar correctamente tildes, eñes y símbolos en el registro
+header('Content-Type: text/html; charset=utf-8');
 date_default_timezone_set('Africa/Dar_es_salaam');
 
 if (isset($_POST['reg_mode'])) {
@@ -12,9 +14,10 @@ function checkemail() {
 	
 try {
 	require '../constants/db_config.php';
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    // Uso charset=utf8mb4 para validar el correo sin problemas de codificación
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-	$email = $_POST['email'];
+	$email = trim($_POST['email']);
 	$account_type = $_POST['acctype'];
 	
     $stmt = $conn->prepare("SELECT * FROM tbl_users WHERE email = :email");
@@ -58,12 +61,13 @@ try {
     $account_type = $_POST['acctype'];
     $last_login = date('d-m-Y h:m A [T P]');
 	$member_no = 'EM'.get_rand_numbers(9).'';
-    $fname = ucwords($_POST['fname']);
-    $lname = ucwords($_POST['lname']);
-    $email = $_POST['email'];
+    // Uso mb_convert_case en UTF-8 para respetar tildes y eñes al capitalizar nombres y apellidos
+    $fname = mb_convert_case(trim($_POST['fname']), MB_CASE_TITLE, 'UTF-8');
+    $lname = mb_convert_case(trim($_POST['lname']), MB_CASE_TITLE, 'UTF-8');
+    $email = trim($_POST['email']);
     $login = md5($_POST['password']);
 	
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $conn->prepare("INSERT INTO tbl_users (first_name, last_name, email, last_login, login, role, member_no) 
 	VALUES (:fname, :lname, :email, :lastlogin, :login, :role, :memberno)");
@@ -91,12 +95,13 @@ try {
     $account_type = $_POST['acctype'];
     $last_login = date('d-m-Y h:m A [T P]');
     $comp_no = 'CM'.get_rand_numbers(9).'';
-    $cname = ucwords($_POST['company']);
-    $ctype = ucwords($_POST['type']);
-    $email = $_POST['email'];
+    // Uso mb_convert_case en UTF-8 para respetar caracteres especiales en el nombre de la empresa y tipo
+    $cname = mb_convert_case(trim($_POST['company']), MB_CASE_TITLE, 'UTF-8');
+    $ctype = mb_convert_case(trim($_POST['type']), MB_CASE_TITLE, 'UTF-8');
+    $email = trim($_POST['email']);
     $login = md5($_POST['password']);
 	
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $conn->prepare("INSERT INTO tbl_users (first_name, title, email, last_login, login, role, member_no) 
 	VALUES (:fname, :title, :email, :lastlogin, :login, :role, :memberno)");

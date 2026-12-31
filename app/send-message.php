@@ -1,13 +1,16 @@
 <?php
+// Defino la cabecera UTF-8 y uso mb_convert_case para respetar caracteres especiales en el mensaje
+header('Content-Type: text/html; charset=utf-8');
 include '../constants/settings.php';
 
-$myfname = ucwords($_POST['fullname']);
-$myemail = $_POST['email'];
-$mymessage = $_POST['message'];
+$myfname = mb_convert_case(trim($_POST['fullname']), MB_CASE_TITLE, 'UTF-8');
+$myemail = trim($_POST['email']);
+$mymessage = trim($_POST['message']);
 
 require '../mail/PHPMailerAutoload.php';
 
 $mail = new PHPMailer;
+$mail->CharSet = 'UTF-8';
 
 
 $mail->isSMTP();                                      

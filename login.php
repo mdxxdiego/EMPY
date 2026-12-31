@@ -215,7 +215,7 @@ include 'constants/check-login.php';
                                 <?php
 								include 'constants/check_reply.php';	
 								?>
-                                <form name="frm" action="app/auth.php" method="POST" autocomplete="off">
+                                <form name="frm" action="app/auth.php" method="POST" accept-charset="UTF-8" autocomplete="off">
                                 <div class="login-box-wrapper">
 							
                                 <div class="modal-header">
